@@ -1,0 +1,48 @@
+# =====================================================================
+# PUBLICACIÓN AUTOMÁTICA — NO ES NECESARIO EDITAR ESTE ARCHIVO.
+# Cada vez que se sube o cambia algo en la rama "main", GitHub:
+#   1. achica las fotos y genera la lista de fotos,
+#   2. publica la página en GitHub Pages.
+# Tarda 1 o 2 minutos. El avance se ve en la pestaña "Actions".
+# =====================================================================
+name: Publicar web
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:        # permite publicar a mano desde la pestaña Actions
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  construir:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Instalar herramientas de imagen
+        run: pip install pillow pillow-heif
+      - name: Achicar fotos y generar lista
+        run: python herramientas/generar_fotos.py --redimensionar --salida _site
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+  publicar:
+    needs: construir
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.despliegue.outputs.page_url }}
+    steps:
+      - id: despliegue
+        uses: actions/deploy-pages@v4

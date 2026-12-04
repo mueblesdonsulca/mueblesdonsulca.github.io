@@ -80,7 +80,7 @@
   if (!slides.length) {   // si la carpeta carrusel está vacía, usa la 1ra foto de cada categoría
     categorias.forEach(function (c) { if (fotosDe(c.carpeta)[0]) slides.push(fotosDe(c.carpeta)[0]); });
   }
-  var cont = $(".carrusel__fotos"), actual = 0, timer = null, pausado = menosMovimiento;
+var cont = $(".carrusel__fotos"), actual = 0, timer = null, pausado = false;
   slides.forEach(function (f, i) {
     var img = crear("img");
     img.src = f.g;
@@ -98,16 +98,16 @@
   }
   function iniciar() {
     clearInterval(timer);
-    if (!pausado && imgs.length > 1) timer = setInterval(function () { if (!document.hidden) mostrar(actual + 1); }, 5000);
+    if (! && imgs.length > 1) timer = setInterval(function () { if (!document.hidden) mostrar(actual + 1); }, 5000);
   }
   var bPausa = $(".c-pausa");
   function pintarPausa() {
-    bPausa.innerHTML = pausado ? "&#9654;" : "&#10074;&#10074;";
-    bPausa.setAttribute("aria-label", pausado ? "Reanudar" : "Pausar");
+    bPausa.innerHTML =  ? "&#9654;" : "&#10074;&#10074;";
+    bPausa.setAttribute("aria-label",  ? "Reanudar" : "Pausar");
   }
   $(".c-sig").addEventListener("click", function () { mostrar(actual + 1); iniciar(); });
   $(".c-ant").addEventListener("click", function () { mostrar(actual - 1); iniciar(); });
-  bPausa.addEventListener("click", function () { pausado = !pausado; pintarPausa(); iniciar(); });
+  bPausa.addEventListener("click", function () {  = !pausado; pintarPausa(); iniciar(); });
   deslizar($(".carrusel"), function (dir) { mostrar(actual + dir); iniciar(); });
   if (imgs.length < 2) $(".carrusel__controles").hidden = true;
   pintarPausa();

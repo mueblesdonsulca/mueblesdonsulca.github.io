@@ -1,0 +1,20 @@
+/* =====================================================================
+   COLORES DE LA PÁGINA
+   Paleta actual: "Verde bosque y roble"
+
+   Para cambiar un color, reemplaza solo el código que empieza con #
+   (por ejemplo #2F4A3A). Puedes elegir colores en: https://htmlcolorcodes.com/es/
+   No borres el punto y coma ; del final.
+   ===================================================================== */
+
+:root {
+  --verde:        #2F4A3A;   /* Color principal: menú, botones, títulos */
+  --verde-oscuro: #1F3328;   /* Versión más oscura (al pasar el mouse, pie de página) */
+  --roble:        #C8A97E;   /* Color madera: detalles y líneas */
+  --roble-claro:  #E9DCC6;   /* Madera clara: fondos suaves */
+  --hueso:        #F3F1EA;   /* Fondo general de la página */
+  --blanco:       #FFFFFF;   /* Fondo de tarjetas */
+  --texto:        #1F2A24;   /* Color del texto normal */
+  --texto-suave:  #5E6B63;   /* Texto secundario (descripciones) */
+  --whatsapp:     #25D366;   /* Botón de WhatsApp (verde oficial) */
+}
